@@ -17,16 +17,16 @@ end
 txfd = fftshift(txfd);
 txtd = ifft(txfd);
 m = max(abs(txtd));
-txtd = txtd / m * 10000;
+txtd = txtd / m * 30000;
 
 nch = 7;
 pos = (0:nch-1)*0.5;
 
 % Direction of the desired Beam, in degrees
-thetad = 25;
+thetad = -3.4377;
 wd = steervec(pos, thetad);
 % Direction of the desired NULL, in degrees
-thetan = 0;
+thetan = -25;
 wn = steervec(pos, thetan);
 rn = wn'*wd/(wn'*wn);
 % Sidelobe canceler - remove the response at null direction
@@ -41,7 +41,7 @@ sdr1.send(txtdMod);
 %%
 nFFT = 1024;
 txtd = zeros(nFFT, sdr1.nch);
-sdr1.send(txtd);
+%sdr1.send(txtd);
 
 % Clear workspace variables
 clearvars -except sdr1 sdr2

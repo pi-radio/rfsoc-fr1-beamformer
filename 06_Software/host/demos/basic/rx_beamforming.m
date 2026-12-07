@@ -10,14 +10,14 @@ nread = 1024;
 nFFT = nread;
 nskip = nread * 3;
 ntimes = 10;
-scMin = 62;
-scMax = 62;
+scMin = -10;
+scMax = 10;
 
 
 for iter = 1:1
 
-rxtd = sdr2.recv(nread, nskip, ntimes, 1);
-rxtd = sdr2.applyCalRxArray(rxtd);
+rxtd = sdr1.recv(nread, nskip, ntimes, 1);
+rxtd = sdr1.applyCalRxArray(rxtd);
 
 naoa = 201;
 aoas = linspace(-1, 1, naoa);
@@ -28,7 +28,7 @@ for iaoa = 1:naoa
     aoa = aoas(iaoa);
     for itimes = 1:ntimes
         tdbf = zeros(nFFT, 1);
-        for rxIndex=1:sdr2.nch
+        for rxIndex=1:sdr1.nch
             td = rxtd(:,itimes,rxIndex);
             tdbf = tdbf + td * exp(1j*rxIndex*pi*sin(aoa)); % Apply BF Vec
         end % rxIndex
